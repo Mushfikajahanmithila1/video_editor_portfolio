@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mushfika Jahan Mithila | Video Editor</title>
+<meta name="description" content="Mushfika Jahan Mithila is an AI-powered video editor and motion graphics designer creating cinematic edits, YouTube videos, Reels and product ads for creators, brands and agencies.">
+<meta property="og:title" content="Mushfika Jahan Mithila | Video Editor & Motion Graphics Designer">
+<meta property="og:description" content="Turning raw footage into visual stories.">
+<meta name="theme-color" content="#080808">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mushfika Jahan Mithila","jobTitle":"Video Editor & Motion Graphics Designer","email":"mushfika962@gmail.com","sameAs":["https://www.instagram.com/blend_vectorcreative962/","https://www.youtube.com/@BlendVectorCreatives962","https://www.facebook.com/profile.php?id=61589320857235"]}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=DM+Mono&display=swap">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{colors:{ink:'#080808',bin:'#141417',azu:'#377DFF',fog:'#f4f6fb'},fontFamily:{serif:['Instrument Serif','Georgia','serif'],sans:['Instrument Sans','system-ui','sans-serif'],mono:['DM Mono','ui-monospace','monospace']}}}}</script>
+<style>
+:root{--ink:#080808;--azu:#377DFF;--fog:#f4f6fb;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:70px;background:var(--ink)}
+body{margin:0;background:var(--ink);color:#c4c8d6;font-family:'Instrument Sans',system-ui,sans-serif;font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Instrument Serif',Georgia,serif;font-weight:400;color:var(--fog);line-height:.95;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(3rem,8vw,7rem)}
+em{font-style:italic}
+.paper{background:var(--fog);color:#2a2d38}.paper h2,.paper h3{color:#080808}
+.rail{scrollbar-width:thin;scrollbar-color:#377DFF #141417}
+:focus-visible{outline:3px solid #377DFF;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/framer-motion@10.18.0/dist/framer-motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.24.7/babel.min.js"></script>
+<script type="text/babel">
+const { useState, useEffect, useRef } = React;
+
+/* ===== EDIT ME: contact details ===== */
+const PROFILE = { name:"Mushfika Jahan Mithila", title:"Video Editor & Motion Graphics Designer", email:"mushfika962@gmail.com", whatsapp:"+8801747547820", instagram:"https://www.instagram.com/blend_vectorcreative962/?hl=en", youtube:"https://www.youtube.com/@BlendVectorCreatives962", facebook:"https://www.facebook.com/profile.php?id=61589320857235" };
+const WA = "https://wa.me/"+PROFILE.whatsapp.replace(/\D/g,"");
+const SOCIALS = [["Instagram",PROFILE.instagram],["YouTube",PROFILE.youtube],["Facebook",PROFILE.facebook],["WhatsApp",WA]];
+
+/* ===== EDIT ME: projects. ratio = "16/9" | "9/16" | "1/1". url = MP4, YouTube or Vimeo link. ===== */
+const GROUPS = ["All","AI Video","Short-form","Long-form","Motion Graphics"];
+const P = (id,grp,cat,title,desc,ratio,url="",thumbnail="") => ({id,grp,cat,title,desc,ratio,url,thumbnail});
+const PROJECTS = [
+  P(1,"AI Video","AI Video / Motion Design","BMW-Inspired Logo Animation","A minimal cinematic logo animation concept.","9/16","videos/ai-edited-video.mp4","thumbs/ai-edited-video.jpg"),
+  P(2,"Short-form","Anime Edit","Gojo Edit","An anime edit with dramatic lighting and impactful moments.","16/9","videos/gojo-edit.mp4","thumbs/gojo-edit.jpg"),
+  P(3,"Long-form","Long-form Editing","Long Video Edit","A before-and-after look at a talking-head edit with polished titles and visuals.","16/9","videos/long-video-edit.mp4","thumbs/long-video-edit.jpg"),
+  P(4,"Long-form","Long-form Editing","Long Video Edit 2","A before-and-after look at a talking-head edit with an added visual to support the story.","1/1","videos/long-video-edit-2.mp4","thumbs/long-video-edit-2.jpg"),
+  P(5,"Motion Graphics","Motion Graphics","MONEY Motion Graphics","Bold typography and animated money visuals in a vertical format.","9/16","videos/money-motion-graphics.mp4","thumbs/money-motion-graphics.jpg"),
+  P(6,"Short-form","Phonk Edit","Phonk Edit","A moody phonk-style vertical edit made for short-form platforms.","9/16","videos/phonk-edit.mp4","thumbs/phonk-edit.jpg"),
+];
+const PRICES = [["Reels / Shorts Editing","500","1,200"],["YouTube Video (5–10 min)","1,000","2,500"],["YouTube Video (10–20 min)","1,800","3,500"],["YouTube Video (20–30 min)","2,500","5,000"],["Motion Graphics","800","2,000"],["Product Advertisement","1,200","3,000"],["Cinematic Video","1,000","2,500"]];
+const SKILLS = ["Video Editing","Motion Graphics","Cinematic Editing","Short-form Content","Long-form YouTube Editing","Product Advertisement","AI-Assisted Editing","Sound Design"];
+const WHY = [["Creative Storytelling","Every edit starts with the story, so pacing, visuals and sound all work toward one clear message."],["Attention to Detail","Clean cuts, precise timing, careful sound mixing and a polished finish on every frame."],["Modern Editing Techniques","Current motion graphics, cinematic styles and AI-assisted tools keep your content fresh."],["Client-Focused Approach","Clear communication and revisions shaped around your goals and your audience."]];
+
+/* ===== Framer Motion with a safe fallback ===== */
+const FM = window.Motion || window.FramerMotion || {};
+const strip = ["initial","animate","whileInView","whileHover","whileTap","viewport","transition","variants","exit","layout"];
+const motion = FM.motion || new Proxy({}, { get:(_,tag)=>React.forwardRef((p,r)=>{const q={...p};strip.forEach(k=>delete q[k]);return React.createElement(tag,{...q,ref:r});}) });
+const Reveal = ({children,delay=0,className=""}) => <motion.div className={className} initial={{opacity:0,y:24}} whileInView={{opacity:1,y:0}} viewport={{once:true,margin:"-60px"}} transition={{duration:.7,delay,ease:[.2,.8,.2,1]}}>{children}</motion.div>;
+
+/* ===== helpers ===== */
+const ratioNum = r => { const [x,y]=r.split("/"); return x/y; };
+const reduced = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+function embedOf(url){
+  if(!url) return null;
+  let m=url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/);
+  if(m) return {k:"i",src:`https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0`};
+  m=url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if(m) return {k:"i",src:`https://player.vimeo.com/video/${m[1]}?autoplay=1`};
+  return {k:"v",src:url};
+}
+const ICONS = { play:"M6 3l14 9-14 9V3z", x:"M6 6l12 12M18 6L6 18", menu:"M4 8h16M4 16h16", left:"M15 5l-7 7 7 7", right:"M9 5l7 7-7 7" };
+const Icon = ({n,c="w-6 h-6",fill}) => <svg className={c} viewBox="0 0 24 24" fill={fill?"currentColor":"none"} stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[n]}/></svg>;
+const NAV = [["work","Work"],["about","About"],["pricing","Pricing"],["why","Why me"],["contact","Contact"]];
+const Btn = ({href,solid,children,...r}) => <a href={href} className={"inline-flex items-center rounded-full px-8 py-4 font-semibold transition-transform hover:-translate-y-1 "+(solid?"bg-fog text-ink":"border border-fog/60 text-fog hover:bg-fog hover:text-ink")} {...r}>{children}</a>;
+const Section = ({id,tone="",children}) => <section id={id} className={"px-5 sm:px-10 py-24 sm:py-36 "+tone}><div className="max-w-[1500px] mx-auto">{children}</div></section>;
+
+/* ===== Header (inverts over video) ===== */
+function Header(){
+  const [o,setO]=useState(false);
+  return <>
+    <header className="fixed top-0 inset-x-0 z-40 mix-blend-difference text-white" style={{paddingTop:"env(safe-area-inset-top,0px)"}}>
+      <nav aria-label="Main" className="px-5 sm:px-10 h-20 flex items-center justify-between">
+        <a href="#home" className="font-serif italic text-3xl leading-none">Mushfika</a>
+        <ul className="hidden md:flex gap-10">{NAV.map(([id,l])=><li key={id}><a href={"#"+id} className="hover:underline underline-offset-8 decoration-1">{l}</a></li>)}</ul>
+        <button className="md:hidden p-2" aria-label="Open menu" aria-expanded={o} onClick={()=>setO(true)}><Icon n="menu" c="w-8 h-8"/></button>
+      </nav>
+    </header>
+    {o && <div className="fixed inset-0 z-50 bg-ink p-8 flex flex-col" role="dialog" aria-label="Menu"><button className="self-end p-2 text-fog" aria-label="Close menu" onClick={()=>setO(false)}><Icon n="x" c="w-8 h-8"/></button><ul className="mt-6">{NAV.map(([id,l])=><li key={id}><a onClick={()=>setO(false)} href={"#"+id} className="block py-2 font-serif italic text-6xl text-fog">{l}</a></li>)}</ul></div>}
+  </>;
+}
+
+/* ===== Hero: three live vertical clips ===== */
+const Line = ({children,d}) => <span className="block overflow-hidden pb-[.08em]"><motion.span className="block" initial={{y:"110%"}} animate={{y:0}} transition={{duration:1,delay:d,ease:[.2,.8,.2,1]}}>{children}</motion.span></span>;
+function Hero(){
+  const V=[["money-motion-graphics"],["ai-edited-video"],["phonk-edit"]], r=reduced();
+  return <section id="home" className="relative min-h-[100svh] flex flex-col justify-end overflow-hidden">
+    <div className="absolute inset-0 grid grid-cols-2 sm:grid-cols-3 gap-1" aria-hidden="true">{V.map(([n],i)=><video key={n} className={"w-full h-full object-cover "+(i===2?"hidden sm:block":"")} src={`videos/${n}.mp4`} poster={`thumbs/${n}.jpg`} muted loop playsInline autoPlay={!r} preload="metadata"/>)}</div>
+    <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/60 to-ink/30" aria-hidden="true"/>
+    <div className="relative w-full max-w-[1500px] mx-auto px-5 sm:px-10 pt-36 pb-12">
+      <p className="font-mono text-sm text-fog mb-6">{PROFILE.name} / AI-Powered Video Editor</p>
+      <h1 className="text-[clamp(3.2rem,10.5vw,10rem)]"><Line d={.1}>Turning raw footage</Line><Line d={.25}>into <em className="text-azu">visual stories.</em></Line></h1>
+      <div className="mt-10 flex flex-wrap items-end justify-between gap-8">
+        <p className="max-w-xl text-lg text-fog/90">I'm {PROFILE.name}, a Video Editor & Motion Graphics Designer. I create engaging videos, cinematic visuals, and compelling motion graphics that help brands and creators stand out.</p>
+        <div className="flex flex-wrap gap-4"><Btn href="#work" solid>Explore My Work</Btn><Btn href="#contact">Let's Work Together</Btn></div>
+      </div>
+    </div>
+  </section>;
+}
+
+/* ===== Work: horizontal film rail with hover previews ===== */
+function Clip({p,i,n,onOpen}){
+  const v=useRef(null), go=()=>{if(v.current&&!reduced()&&p.url&&!embedOf(p.url).k.startsWith("i"))v.current.play().catch(()=>{})}, stop=()=>{if(v.current){v.current.pause();v.current.currentTime=0}};
+  const e=embedOf(p.url);
+  return <motion.article className="shrink-0 snap-start" style={{width:`min(86vw, calc(min(64vh,560px) * ${ratioNum(p.ratio)}))`}} initial={{opacity:0,x:40}} whileInView={{opacity:1,x:0}} viewport={{once:true}} transition={{duration:.6,delay:i*.06}}>
+    <button onClick={()=>onOpen(p)} onMouseEnter={go} onMouseLeave={stop} onFocus={go} onBlur={stop} aria-label={"Play video: "+p.title} className="group relative block w-full overflow-hidden bg-bin" style={{aspectRatio:p.ratio}}>
+      {e&&e.k==="v" ? <video ref={v} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src={p.url} poster={p.thumbnail||undefined} muted loop playsInline preload="none"/> : p.thumbnail&&<img src={p.thumbnail} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover"/>}
+      {!p.url && <span className="absolute inset-0 grid place-items-center font-mono text-sm text-fog/70 bg-bin">PLACEHOLDER</span>}
+      <span className="absolute top-4 left-4 font-mono text-sm text-fog drop-shadow">{String(i+1).padStart(2,"0")}/{String(n).padStart(2,"0")}</span>
+      <span className="absolute bottom-4 right-4 w-16 h-16 rounded-full bg-fog text-ink grid place-items-center transition-transform group-hover:scale-110"><Icon n="play" fill c="w-6 h-6 ml-1"/></span>
+    </button>
+    <div className="pt-5"><p className="font-mono text-xs text-azu">{p.cat}</p><h3 className="mt-2 text-4xl">{p.title}</h3><p className="mt-2 max-w-md">{p.desc}</p><button onClick={()=>onOpen(p)} className="mt-3 font-semibold text-fog underline underline-offset-4 decoration-azu decoration-2">Play Video</button></div>
+  </motion.article>;
+}
+function Lightbox({p,onClose}){
+  const ref=useRef(null), e=embedOf(p.url);
+  useEffect(()=>{const k=ev=>ev.key==="Escape"&&onClose();addEventListener("keydown",k);document.body.style.overflow="hidden";ref.current&&ref.current.focus();return()=>{removeEventListener("keydown",k);document.body.style.overflow=""}},[]);
+  return <div role="dialog" aria-modal="true" aria-label={p.title} className="fixed inset-0 z-50 bg-ink/95 backdrop-blur grid place-items-center p-4" onClick={onClose}>
+    <div className="w-full flex flex-col items-center" onClick={ev=>ev.stopPropagation()}>
+      <div className="flex w-full max-w-5xl justify-between items-center mb-3"><h3 className="text-3xl">{p.title}</h3><button ref={ref} onClick={onClose} aria-label="Close video" className="p-3 rounded-full bg-fog text-ink"><Icon n="x"/></button></div>
+      <div className="relative bg-bin" style={{aspectRatio:p.ratio,width:`min(100%, calc(78vh * ${ratioNum(p.ratio)}))`}}>
+        {!e ? <p className="absolute inset-0 grid place-items-center text-center p-6 text-fog">Placeholder video: add a link in PROJECTS to play it here.</p>
+        : e.k==="i" ? <iframe className="absolute inset-0 w-full h-full" src={e.src} title={p.title} allow="autoplay; fullscreen; picture-in-picture" allowFullScreen/>
+        : <video className="absolute inset-0 w-full h-full" src={e.src} poster={p.thumbnail||undefined} controls autoPlay playsInline/>}
+      </div>
+    </div>
+  </div>;
+}
+function Work(){
+  const [g,setG]=useState("All"), [open,setOpen]=useState(null), rail=useRef(null);
+  const list=PROJECTS.filter(p=>g==="All"||p.grp===g);
+  useEffect(()=>{rail.current&&rail.current.scrollTo({left:0})},[g]);
+  const by=d=>rail.current&&rail.current.scrollBy({left:d*rail.current.clientWidth*.7,behavior:"smooth"});
+  return <section id="work" className="py-24 sm:py-36">
+    <div className="px-5 sm:px-10 max-w-[1500px] mx-auto flex flex-wrap items-end justify-between gap-8 mb-12">
+      <div><h2>Selected <em>work</em></h2><p className="mt-5 max-w-md">Hover a film to preview it. Select it to watch with sound.</p></div>
+      <div className="flex items-center gap-3"><button onClick={()=>by(-1)} aria-label="Scroll left" className="w-14 h-14 rounded-full border border-fog/40 text-fog grid place-items-center hover:bg-fog hover:text-ink"><Icon n="left"/></button><button onClick={()=>by(1)} aria-label="Scroll right" className="w-14 h-14 rounded-full border border-fog/40 text-fog grid place-items-center hover:bg-fog hover:text-ink"><Icon n="right"/></button></div>
+    </div>
+    <div role="tablist" aria-label="Project categories" className="px-5 sm:px-10 max-w-[1500px] mx-auto flex flex-wrap gap-3 mb-10">{GROUPS.map(c=><button key={c} role="tab" aria-selected={g===c} onClick={()=>setG(c)} className={"rounded-full px-5 py-2 font-semibold transition "+(g===c?"bg-azu text-ink":"border border-fog/30 text-fog/80 hover:border-fog")}>{c}</button>)}</div>
+    <div ref={rail} tabIndex="0" role="region" aria-label="Project videos, scrollable" className="rail flex gap-6 sm:gap-10 overflow-x-auto snap-x snap-mandatory px-5 sm:px-10 pb-8">{list.map((p,i)=><Clip key={g+p.id} p={p} i={i} n={list.length} onOpen={setOpen}/>)}</div>
+    {open && <Lightbox p={open} onClose={()=>setOpen(null)}/>}
+  </section>;
+}
+
+/* ===== About ===== */
+const About=()=><Section id="about" tone="bg-bin"><div className="grid lg:grid-cols-[.8fr_1.2fr] gap-14">
+  <h2>A little <em>about</em> me</h2>
+  <div><Reveal><p className="font-serif text-3xl sm:text-5xl leading-[1.12] text-fog">I'm a passionate video editor and motion graphics designer focused on creating engaging visual experiences. From short-form social media content to long-form YouTube videos and cinematic advertisements, I help transform ideas into compelling videos.</p></Reveal>
+  <ul className="mt-14 flex flex-wrap gap-x-4 gap-y-1" aria-label="Skills">{SKILLS.map((t,i)=><li key={t} className="font-serif italic text-3xl sm:text-5xl text-fog/80 hover:text-azu transition-colors">{t}{i<SKILLS.length-1&&<span className="text-azu not-italic">,</span>}</li>)}</ul></div>
+</div></Section>;
+
+/* ===== Pricing: printed rate card ===== */
+const Pricing=()=><Section id="pricing" tone="paper"><div className="max-w-5xl mx-auto">
+  <h2>Services &amp; <em>pricing</em></h2>
+  <div className="mt-14 grid grid-cols-[1fr_auto_auto] gap-x-4 sm:gap-x-10 items-baseline">
+    <span/><span className="font-mono text-xs sm:text-sm text-right w-16 sm:w-28 pb-3 border-b-2 border-ink">STARTER</span><span className="font-mono text-xs sm:text-sm text-right w-16 sm:w-28 pb-3 border-b-2 border-[#1d5ee6] text-[#1d5ee6]">ADVANCED</span>
+    {PRICES.map(([s,a,b])=><React.Fragment key={s}>
+      <span className="flex items-baseline gap-3 pt-6 text-base sm:text-2xl font-semibold text-ink"><span>{s}</span><i className="flex-1 border-b-2 border-dotted border-ink/30 translate-y-[-4px]"/></span>
+      <span className="pt-6 text-right w-16 sm:w-28 font-serif text-3xl sm:text-5xl text-ink">৳{a}</span>
+      <span className="pt-6 text-right w-16 sm:w-28 font-serif text-3xl sm:text-5xl text-[#1d5ee6]">৳{b}</span>
+    </React.Fragment>)}
+  </div>
+  <p className="mt-10 max-w-xl">Prices are starting prices. Final pricing depends on project complexity and requirements.</p>
+  <a href="#contact" className="mt-6 inline-flex rounded-full bg-ink text-fog font-semibold px-8 py-4 hover:-translate-y-1 transition-transform">Get a Custom Quote</a>
+</div></Section>;
+
+/* ===== Why ===== */
+const Why=()=><Section id="why"><h2 className="mb-20">Why work <em>with me?</em></h2><div className="grid md:grid-cols-2 gap-x-20 gap-y-16">{WHY.map(([t,d],i)=><Reveal key={t} className={i%2?"md:mt-28":""}><span className="font-mono text-sm text-azu">0{i+1}</span><h3 className="mt-3 text-5xl sm:text-7xl">{t}</h3><p className="mt-5 max-w-md text-lg">{d}</p></Reveal>)}</div></Section>;
+
+/* ===== Contact ===== */
+const fld="w-full bg-transparent border-0 border-b border-fog/40 focus:border-azu text-fog text-lg py-3 outline-none placeholder:text-fog/40";
+const TYPES=["Reels / Shorts Editing","YouTube Video","Motion Graphics","Product Advertisement","Cinematic Video","Other"];
+const F=({n,label,err,cls="",children})=><div className={cls}><label htmlFor={n} className="text-sm block">{label}</label>{children}{err&&<p id={n+"-e"} className="text-sm text-red-300 mt-1">{err}</p>}</div>;
+function Contact(){
+  const [err,setErr]=useState({}), [st,setSt]=useState(null);
+  const pr=n=>({id:n,name:n,"aria-invalid":!!err[n],"aria-describedby":err[n]?n+"-e":undefined,className:fld});
+  const submit=e=>{
+    e.preventDefault(); const d=Object.fromEntries(new FormData(e.target)), er={};
+    if(!d.name.trim()) er.name="Please enter your name.";
+    if(!/^\S+@\S+\.\S+$/.test(d.email.trim())) er.email="Please enter a valid email address.";
+    if(!d.type) er.type="Please choose a project type.";
+    if(d.message.trim().length<10) er.message="Please tell me a little more (at least 10 characters).";
+    setErr(er);
+    if(Object.keys(er).length){setSt({ok:false,t:"Please fix the highlighted fields and try again."});return}
+    location.href=`mailto:${PROFILE.email}?subject=${encodeURIComponent("Project inquiry from "+d.name.trim())}&body=${encodeURIComponent(`Name: ${d.name}\nEmail: ${d.email}\nProject type: ${d.type}\n\n${d.message}`)}`;
+    setSt({ok:true,t:`Thanks, ${d.name.trim()}! Your email app should open with the message ready to send. If it doesn't, write to ${PROFILE.email}.`}); e.target.reset();
+  };
+  return <Section id="contact" tone="bg-bin"><div className="grid lg:grid-cols-2 gap-16">
+    <div>
+      <h2>Have a project <em>in mind?</em></h2>
+      <p className="mt-6 text-xl text-fog">Let's turn your ideas into engaging visual content.</p>
+      <a href={"mailto:"+PROFILE.email} className="mt-10 block font-serif italic text-3xl sm:text-5xl text-azu break-all underline underline-offset-8 decoration-1">{PROFILE.email}</a>
+      <p className="mt-6 text-lg">WhatsApp: <a className="text-fog underline underline-offset-4" href={WA} target="_blank" rel="noopener noreferrer">{PROFILE.whatsapp}</a></p>
+      <ul className="mt-6 flex flex-wrap gap-x-7 gap-y-2">{SOCIALS.slice(0,3).map(([l,h])=><li key={l}><a href={h} target="_blank" rel="noopener noreferrer" className="text-fog font-semibold underline underline-offset-4 decoration-azu decoration-2">{l}</a></li>)}</ul>
+    </div>
+    <form onSubmit={submit} noValidate className="grid sm:grid-cols-2 gap-x-8 gap-y-7 content-start">
+      <F n="name" label="Name" err={err.name}><input {...pr("name")} autoComplete="name" placeholder="Your name"/></F>
+      <F n="email" label="Email" err={err.email}><input {...pr("email")} type="email" autoComplete="email" placeholder="you@example.com"/></F>
+      <F n="type" label="Project Type" err={err.type} cls="sm:col-span-2"><select {...pr("type")} defaultValue="" className={fld+" bg-bin"}><option value="">Select a project type</option>{TYPES.map(v=><option key={v} value={v}>{v}</option>)}</select></F>
+      <F n="message" label="Message" err={err.message} cls="sm:col-span-2"><textarea {...pr("message")} rows="4" placeholder="Tell me about your video, platform and deadline"/></F>
+      <div className="sm:col-span-2 flex flex-wrap items-center gap-5"><button type="submit" className="rounded-full bg-azu text-ink font-semibold text-lg px-9 py-4 hover:-translate-y-1 transition-transform">Send Message</button><p role="status" aria-live="polite" className={"text-sm "+(st&&st.ok?"text-emerald-300":"text-red-300")}>{st&&st.t}</p></div>
+    </form>
+  </div></Section>;
+}
+
+/* ===== Footer ===== */
+const Footer=()=><footer className="px-5 sm:px-10 pt-20 pb-24 bg-azu text-ink overflow-hidden">
+  <div className="max-w-[1500px] mx-auto">
+    <p className="font-serif italic leading-[.9] text-[clamp(3rem,11vw,11rem)]" style={{color:"#080808"}}>{PROFILE.name}</p>
+    <p className="mt-4 text-lg font-semibold">{PROFILE.title}</p>
+    <div className="mt-10 flex flex-wrap justify-between gap-8 font-semibold">
+      <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">{NAV.map(([id,l])=><a key={id} href={"#"+id} className="underline underline-offset-4">{l}</a>)}</nav>
+      <div className="flex flex-wrap gap-x-6 gap-y-2">{SOCIALS.map(([l,h])=><a key={l} href={h} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{l}</a>)}</div>
+    </div>
+    <p className="mt-10 text-sm">© {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</p>
+  </div>
+</footer>;
+
+ReactDOM.createRoot(document.getElementById("root")).render(<><Header/><main><Hero/><Work/><About/><Pricing/><Why/><Contact/></main><Footer/></>);
+</script>
+</body>
+</html>
